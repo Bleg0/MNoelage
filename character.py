@@ -41,7 +41,6 @@ class Character :
     def collide(self, map : Map):
         boxes = map.get_boxes()
         for boxe in boxes:
-            print((self.x, boxe[0]))
             if (abs(self.y + self.size[1] - boxe[1]) < 5) and (self.x < boxe[0] + boxe[2]) and (self.x + self.size[0] > boxe[0]) :
                 self.colliding['Down'] = True
             else :

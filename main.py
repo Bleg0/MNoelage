@@ -22,7 +22,8 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-
+    dt = clock.tick(60)/1000.0
+    
     #Events
     keys = pygame.key.get_pressed()
     if keys[pygame.K_DOWN]:
@@ -47,7 +48,6 @@ while running:
     map.draw(screen)
     c.draw(screen)
     pygame.display.flip()
-    clock.tick(60)
 
 
 pygame.quit()
