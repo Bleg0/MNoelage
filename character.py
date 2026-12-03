@@ -7,21 +7,38 @@ class Character :
         self.x = 0
         self.y = 0
         self.P = 5
-        self.image = pygame.transform.scale(pygame.image.load("sprites/lutin/R.png"), (50, 100))
+        self.images = {f'R{k}' : pygame.transform.scale(pygame.image.load(f"sprites/lutin/R{k}.png"), (50, 100)) for k in range(9)}
+        self.images.update({f'L{k}' : pygame.transform.scale(pygame.image.load(f"sprites/lutin/L{k}.png"), (50, 100)) for k in range(9)})
         self.size = [50, 100]
         self.colliding = {}
+
+        self.current_image = 0
+        self.direction = 'R'
 
         self.is_jumping = False
         self.start_jump = 0
 
     def draw(self, screen):
-        screen.blit(self.image, (self.x,self.y))
+        if self.direction == 'R':
+            screen.blit(self.images.get(f'R{self.current_image}'), (self.x,self.y))
+        else :
+            screen.blit(self.images.get(f'L{self.current_image}'), (self.x,self.y))
 
     def move(self, direction:str):
         if direction == 'R' :
             self.x += 5
+            if self.direction == 'L':
+                self.current_image = 0
+                self.direction = 'R'
+            else:
+                self.current_image = (self.current_image + 1) % 9
         if direction == 'L':
             self.x -= 5
+            if self.direction == 'R':
+                self.current_image = 0
+                self.direction = 'L' 
+            else:
+                self.current_image = (self.current_image + 1) % 9
     
     def jump(self):
         if not self.colliding.get('Down'):
@@ -38,10 +55,15 @@ class Character :
         if not self.colliding.get('Down') and not self.is_jumping:
             self.y += self.P
 
+    def update(self):
+        return
+
+    def animate(self, time):
+        return
+    
     def collide(self, map : Map):
         boxes = map.get_boxes()
         for boxe in boxes:
-            print((self.x, boxe[0]))
             if (abs(self.y + self.size[1] - boxe[1]) < 5) and (self.x < boxe[0] + boxe[2]) and (self.x + self.size[0] > boxe[0]) :
                 self.colliding['Down'] = True
             else :

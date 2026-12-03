@@ -39,6 +39,7 @@ while running:
     #Physics
     time = pygame.time.get_ticks()
     c.fall(map, time)
+    c.update()
 
     # Display Background
     screen.blit(bg, bg.get_rect())
