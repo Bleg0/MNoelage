@@ -25,7 +25,7 @@ class Character :
             screen.blit(self.images.get(f'L{self.current_image}'), (self.x,self.y))
 
     def move(self, direction:str):
-        if direction == 'R' :
+        if direction == 'R' and not self.colliding.get('Right') :
             self.x += 5
             if self.direction == 'L':
                 self.current_image = 0
@@ -63,8 +63,13 @@ class Character :
     
     def collide(self, map : Map):
         boxes = map.get_boxes()
+        self.colliding['Down'] = False
+        self.colliding['Right'] = False
         for boxe in boxes:
             if (abs(self.y + self.size[1] - boxe[1]) < 5) and (self.x < boxe[0] + boxe[2]) and (self.x + self.size[0] > boxe[0]) :
                 self.colliding['Down'] = True
-            else :
-                self.colliding['Down'] = False
+            if abs(self.x + self.size[0] - boxe[0]) < 5 and self.y > boxe[1] - self.size[1] and self.y < boxe[1] + boxe[3]:
+                # 
+                # print(self.x + self.size[0], boxe[0])
+                # print(self.x, self.size[1], boxe)
+                self.colliding['Right'] = True

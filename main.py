@@ -14,13 +14,17 @@ bg = pygame.transform.scale(pygame.image.load("decor/background.png"), (5000,720
 # Definition Assets
 map = Map()
 plt = Platform(200,500)
+plt2 = Platform(400,300)
 map.add_plateform(plt)
+map.add_plateform(plt2)
 c = Character()
 
 running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             running = False
 
     #Events
@@ -49,7 +53,6 @@ while running:
     c.draw(screen)
     pygame.display.flip()
     clock.tick(60)
-
 
 pygame.quit()
 sys.exit()
