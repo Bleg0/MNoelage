@@ -14,7 +14,7 @@ bg = pygame.transform.scale(pygame.image.load("decor/background.png"), (5000,720
 # Definition Assets
 map = Map()
 plt = Platform(200,500)
-plt2 = Platform(400,300)
+plt2 = Platform(-800,350)
 map.add_plateform(plt)
 map.add_plateform(plt2)
 c = Character()

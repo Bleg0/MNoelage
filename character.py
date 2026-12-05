@@ -32,7 +32,7 @@ class Character :
                 self.direction = 'R'
             else:
                 self.current_image = (self.current_image + 1) % 9
-        if direction == 'L':
+        if direction == 'L' and not self.colliding.get('Left'):
             self.x -= 5
             if self.direction == 'R':
                 self.current_image = 0
@@ -50,7 +50,7 @@ class Character :
         self.collide(map)
         if time - self.start_jump > 200:
             self.is_jumping = False
-        if self.is_jumping:
+        if self.is_jumping and not self.colliding.get('Up'):
             self.y -= 10
         if not self.colliding.get('Down') and not self.is_jumping:
             self.y += self.P
@@ -65,11 +65,16 @@ class Character :
         boxes = map.get_boxes()
         self.colliding['Down'] = False
         self.colliding['Right'] = False
+        self.colliding['Up'] = False
+        self.colliding['Left'] = False
         for boxe in boxes:
             if (abs(self.y + self.size[1] - boxe[1]) < 5) and (self.x < boxe[0] + boxe[2]) and (self.x + self.size[0] > boxe[0]) :
                 self.colliding['Down'] = True
             if abs(self.x + self.size[0] - boxe[0]) < 5 and self.y > boxe[1] - self.size[1] and self.y < boxe[1] + boxe[3]:
-                # 
-                # print(self.x + self.size[0], boxe[0])
-                # print(self.x, self.size[1], boxe)
                 self.colliding['Right'] = True
+            if (abs(self.y - boxe[1] - boxe[3]) < 5) and (self.x < boxe[0] + boxe[2]) and (self.x + self.size[0] > boxe[0]) :
+                self.colliding['Up'] = True
+            if abs(self.x - boxe[0] - boxe[2]) < 5 and self.y > boxe[1] - self.size[1] and self.y < boxe[1] + boxe[3]:
+                self.colliding['Left'] = True
+            
+            
