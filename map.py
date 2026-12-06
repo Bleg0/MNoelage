@@ -15,7 +15,15 @@ class Map :
             boxes.append(plateform.size)
         return boxes
 
-    def draw(self, screen):
+    def draw(self, screen, camera:Camera):
         for plateform in self.env_plateform:
-            plateform.draw(screen)
+            plateform.draw(screen, camera)
+
+class Camera:
+    def __init__(self):
+        self.offset = pygame.Vector2(0,0)
+    
+    def center(self, target):
+        self.offset = pygame.Vector2(target.x - 1280//2, target.y - 720//2)
+        return
 

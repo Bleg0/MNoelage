@@ -18,6 +18,7 @@ plt2 = Platform(-800,350)
 map.add_plateform(plt)
 map.add_plateform(plt2)
 c = Character()
+camera = Camera()
 
 running = True
 while running:
@@ -49,8 +50,9 @@ while running:
     screen.blit(bg, bg.get_rect())
 
     # Display Assets
-    map.draw(screen)
-    c.draw(screen)
+    camera.center(c)
+    map.draw(screen, camera)
+    c.draw(screen, camera)
     pygame.display.flip()
     clock.tick(60)
 

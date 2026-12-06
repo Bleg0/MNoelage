@@ -6,7 +6,7 @@ class Character :
     def __init__(self):
         self.x = 0
         self.y = 0
-        self.P = 5
+        self.P = 8
         self.images = {f'R{k}' : pygame.transform.scale(pygame.image.load(f"sprites/lutin/R{k}.png"), (50, 100)) for k in range(9)}
         self.images.update({f'L{k}' : pygame.transform.scale(pygame.image.load(f"sprites/lutin/L{k}.png"), (50, 100)) for k in range(9)})
         self.size = [50, 100]
@@ -18,11 +18,11 @@ class Character :
         self.is_jumping = False
         self.start_jump = 0
 
-    def draw(self, screen):
+    def draw(self, screen, camera):
         if self.direction == 'R':
-            screen.blit(self.images.get(f'R{self.current_image}'), (self.x,self.y))
+            screen.blit(self.images.get(f'R{self.current_image}'), (self.x,self.y) - camera.offset)
         else :
-            screen.blit(self.images.get(f'L{self.current_image}'), (self.x,self.y))
+            screen.blit(self.images.get(f'L{self.current_image}'), (self.x,self.y)-camera.offset)
 
     def move(self, direction:str):
         if direction == 'R' and not self.colliding.get('Right') :
@@ -51,7 +51,7 @@ class Character :
         if time - self.start_jump > 200:
             self.is_jumping = False
         if self.is_jumping and not self.colliding.get('Up'):
-            self.y -= 10
+            self.y -= 12
         if not self.colliding.get('Down') and not self.is_jumping:
             self.y += self.P
 
