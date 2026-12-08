@@ -1,6 +1,7 @@
 from character import *
 from plateform import *
 from map import *
+from snowman import *
 
 class Level:
     def __init__(self, name):
@@ -12,12 +13,11 @@ class Level:
 
         self.bg = pygame.transform.scale(pygame.image.load("decor/background.png"), (5000,720))
 
-    # Assets
-    def add_assets(self):
-        return
-
-    def draw(self):
-        return
+    def title_animation(self, screen):
+        pygame.font.init()
+        my_font = pygame.font.SysFont('Comic Sans MS', 48)
+        text_surface = my_font.render('Level 1', False, (255, 255, 255))
+        screen.blit(text_surface, (0,0))
 
     def run(self, screen):
         running = True
@@ -43,24 +43,33 @@ class Level:
 
             #Physics
             time = pygame.time.get_ticks()
-            self.character.fall(map, time)
+            self.character.fall(self.map, time)
             self.character.update()
+            self.map.update(time)
 
             # Display Background
             screen.blit(self.bg, self.bg.get_rect())
 
             # Display Assets
             self.camera.center(self.character)
-            map.draw(screen, self.camera)
+            self.map.draw(screen, self.camera)
             self.character.draw(screen, self.camera)
             pygame.display.flip()
             self.clock.tick(60)
         return
 
 
-def level_1() -> Level:
+def level_1(screen) -> Level:
     level = Level("La contrée magique")
-    level.run()
+
+    # Génération des plateform
+    plt = Platform(200,500)
+    plt2 = Platform(-800,500)
+    sn = Snowman(400,400)
+    level.map.add_plateform(plt)
+    level.map.add_plateform(plt2)
+    level.map.add_snowman(sn)
+    level.run(screen)
     return
 
 def level_2() -> Level:

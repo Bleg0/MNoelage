@@ -1,13 +1,18 @@
 import pygame
 from character import *
 from plateform import *
+from snowman import *
 
 class Map :
     def __init__(self):
         self.env_plateform = []
+        self.env_snowman = []
 
     def add_plateform(self, plateform : Platform):
         self.env_plateform.append(plateform)
+
+    def add_snowman(self, snowman : Snowman):
+        self.env_snowman.append(snowman)
 
     def get_boxes(self):
         boxes = []
@@ -18,6 +23,13 @@ class Map :
     def draw(self, screen, camera:Camera):
         for plateform in self.env_plateform:
             plateform.draw(screen, camera)
+        for snowman in self.env_snowman:
+            snowman.draw(screen, camera)
+
+    def update(self, time):
+        for snowman in self.env_snowman:
+            snowman.update(time)
+
 
 class Camera:
     def __init__(self):
