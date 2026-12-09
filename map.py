@@ -38,8 +38,8 @@ class Camera:
     def center(self, target):
         offset = pygame.Vector2(target.x - 1280//2, target.y - 720//2)
         if self.offset.x - offset.x > 200:
-            self.offset -= (5,0)
+            self.offset -= (7,0)
         if self.offset.x - offset.x < -200:
-            self.offset += (5,0) 
+            self.offset += (7,0) 
         return
 

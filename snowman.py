@@ -47,7 +47,7 @@ class Snowball:
         self.y = y
 
         self.direction = -1
-        self.speed = 5
+        self.speed = 7
         return
     
     def update(self):

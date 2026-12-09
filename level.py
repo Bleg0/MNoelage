@@ -19,6 +19,10 @@ class Level:
         text_surface = my_font.render('Level 1', False, (255, 255, 255))
         screen.blit(text_surface, (0,0))
 
+    def draw_bg(self, screen, camera):
+        screen.blit(self.bg, -camera.offset//7)
+        return
+
     def run(self, screen):
         running = True
         while running:
@@ -28,6 +32,9 @@ class Level:
                 elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                     running = False
 
+            if self.character.death:
+                running = False
+            
             #Events
             keys = pygame.key.get_pressed()
             if keys[pygame.K_DOWN]:
@@ -48,7 +55,8 @@ class Level:
             self.map.update(time)
 
             # Display Background
-            screen.blit(self.bg, self.bg.get_rect())
+            self.draw_bg(screen, self.camera)
+            #screen.blit(self.bg, self.bg.get_rect())
 
             # Display Assets
             self.camera.center(self.character)
@@ -63,9 +71,9 @@ def level_1(screen) -> Level:
     level = Level("La contrée magique")
 
     # Génération des plateform
-    plt = Platform(200,500)
-    plt2 = Platform(-800,500)
-    sn = Snowman(400,400)
+    plt = Platform(800,500)
+    plt2 = Platform(-400,500)
+    sn = Snowman(1000,400)
     level.map.add_plateform(plt)
     level.map.add_plateform(plt2)
     level.map.add_snowman(sn)
