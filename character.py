@@ -18,6 +18,8 @@ class Character :
         self.is_jumping = False
         self.start_jump = 0
 
+        self.death = False
+
     def draw(self, screen, camera):
         if self.direction == 'R':
             screen.blit(self.images.get(f'R{self.current_image}'), (self.x,self.y) - camera.offset)
@@ -26,14 +28,14 @@ class Character :
 
     def move(self, direction:str):
         if direction == 'R' and not self.colliding.get('Right') :
-            self.x += 5
+            self.x += 7
             if self.direction == 'L':
                 self.current_image = 0
                 self.direction = 'R'
             else:
                 self.current_image = (self.current_image + 1) % 9
         if direction == 'L' and not self.colliding.get('Left'):
-            self.x -= 5
+            self.x -= 7
             if self.direction == 'R':
                 self.current_image = 0
                 self.direction = 'L' 
@@ -41,7 +43,7 @@ class Character :
                 self.current_image = (self.current_image + 1) % 9
     
     def jump(self):
-        if not self.colliding.get('Down'):
+        if not self.colliding.get('Down') and not self.colliding.get('Right') and not self.colliding.get('Left'):
             return
         self.is_jumping = True
         self.start_jump = pygame.time.get_ticks()
@@ -51,9 +53,11 @@ class Character :
         if time - self.start_jump > 200:
             self.is_jumping = False
         if self.is_jumping and not self.colliding.get('Up'):
-            self.y -= 12
+            self.y -= 15
         if not self.colliding.get('Down') and not self.is_jumping:
             self.y += self.P
+        if self.y > 800:
+            self.death = True
 
     def update(self):
         return
